@@ -42,3 +42,7 @@ Fighting branch misprediction and knowledge of global and priavte branch history
 
 On critical sections try to reduce the amon of branching or use branchless computation to speed things up and prevent stalls 
 
+================================================================================================================
+GENERAL OPTIMIZATION GUIDELINES
+
+
