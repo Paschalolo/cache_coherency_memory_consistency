@@ -44,5 +44,18 @@ On critical sections try to reduce the amon of branching or use branchless compu
 
 ================================================================================================================
 GENERAL OPTIMIZATION GUIDELINES
+Optimizing for Frontend 
+Maintiang a steady supply of micro ops to decode and issue aviod mispreduction or misspeculation . Having no misrprediction keeps runnig hot code in the decoded ICache
+
+Branch prediction optimization 
+reduce misprediction 
+elimate branching where possible 
+	- using cmov or setxx
+	- Arrange code to be consitent with the branch predictor alogithm i.e back conditionals are taken , forward conditionals not taken , indeirect branches not taken 
+keep code and data on seperate pages .data and .text and .bss 
+use pause in spin loops 
+inline functions 
+unroll as neccesarry and utilize the execution units and the decode width 
+
 
 
