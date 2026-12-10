@@ -2,4 +2,7 @@
 The mircoArchitetcure of intel , amd via cpu
 ===========================================
 
+ Most modern processor have out of order execution capabilities
+ This si after decoding the uops and it is place in the reservation station to be flushed out to the execution ports , it is also assigned a position in the ROB as an entries (note the ORB is an in order commit ) but anything in the reorder buffer ca  be perfromed out of order it will be markerd completed not commited in a case of speculation it will be marked as a speculatred completion hence if a misprediction occurs the entries and all other entries after it is flushed . 
+
 
