@@ -5,4 +5,40 @@ The mircoArchitetcure of intel , amd via cpu
  Most modern processor have out of order execution capabilities
  This si after decoding the uops and it is place in the reservation station to be flushed out to the execution ports , it is also assigned a position in the ROB as an entries (note the ORB is an in order commit ) but anything in the reorder buffer ca  be perfromed out of order it will be markerd completed not commited in a case of speculation it will be marked as a speculatred completion hence if a misprediction occurs the entries and all other entries after it is flushed . 
 
+NOTE : if instructions depend on each other we create a dpendecncy chain whihc in turn kill out of order prcoessing i.e 
+loop : 
+	add rax , rdi 
+	add rax , 900 <- this depends on the previous rax result
+	mul rax , rax <- this depends on the previous result 
+	add rcx , 1 
+	cmp rcx , 100 
+	jl loop 
+	; NOTE when this is unroll in the rob and reservation station there will be a huge dpendecy at mul raxm , rcx and add rax , rdi ; Register renaming cannot occur hence it has to wait until the result and write back stage is done before forwarding the value to it . 
+
+
+CODE BONUS : Best code that exploits the hardware most refficently is code that have very few dependiencies and use saturate the execution ports in each cycle to the fullest so far we done pass the decode width
+
+deocnding into microops 
+add eax , [mem1] 
+;; mov reg1 , [mem1]
+;; add eax , reg1 
+;; mov [mem1] , eax ; note when interleaved with other insturction the execution ports for add isn't stuck waiting for memory instead it can be doing another stuff
+
+
+Register renaming 
+A modern processor as a register file about 1kb to 4b of available register sloots , some nameing dependdeces are removed using register renaming 
+
+stages of exution cyle 
+issuing -fectch and decode 
+dispathcing
+completion 
+commit
+recovery 
+
+BRanch prediction 
+There is a huge cost to branch prediction on misses it can be severe and slow down out of ordder processors with minimal dependencies 
+
+Fighting branch misprediction and knowledge of global and priavte branch history tabl is neccesary . A branch inside another branch can be very painful and hard for misprediction
+
+On critical sections try to reduce the amon of branching or use branchless computation to speed things up and prevent stalls 
 
