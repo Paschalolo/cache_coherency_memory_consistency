@@ -54,8 +54,22 @@ elimate branching where possible
 	- Arrange code to be consitent with the branch predictor alogithm i.e back conditionals are taken , forward conditionals not taken , indeirect branches not taken 
 keep code and data on seperate pages .data and .text and .bss 
 use pause in spin loops 
-inline functions 
+inline functions
+	- watch out for deeply nested calls i.e call 
 unroll as neccesarry and utilize the execution units and the decode width 
+code alignment is neccesary 
+	- reduce hte overhead of branch calculation 
+
+EXECUTION CORE 
+use shorter instruction with shorter latency
+aviod using complex instruction .i.e loop leave 
+use oush and pop to manage stack 
+LEA and add can be interleaved 
+LEA can be dispatche din port 1 and port 5 
+
+xor for dependency breaking idoms 
+using nops for instrcution aligning
+There is a cost to domian crossing dependenceies 
 
 
-
+Alaways put code and data on seperate pages 
